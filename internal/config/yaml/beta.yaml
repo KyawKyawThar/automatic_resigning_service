@@ -1,0 +1,44 @@
+apollo:
+  prefix: BETA # Assuming a beta prefix
+  app_id: build-signature
+  dynamic: true
+  cluster: beta # Set to beta environment
+  address: http://206.238.118.2:8080/ # This may need to be updated for your beta apollo
+  secret:
+  back_up_path: ./internal/config/beta-backup.json
+
+log:
+  level: info
+  type: file
+  file_path: ./logs/channel-resign-service.log
+  panic_path: ./logs/stderr_channel-resign-service.log
+
+application:
+  httpPort: "8089"
+  paths:
+    signPath: "/data/channel/android/" # Mapped from androidpath
+    apkToolPath: "" # No direct mapping
+    buildToolPath: "" # No direct mapping
+    wyToolPath: "" # No direct mapping
+    appPath: "" # No direct mapping
+    logPath: "" # No direct mapping
+    channelApp: "" # No direct mapping
+    projectPath: "" # No direct mapping
+  envCmd: "" # No direct mapping
+  firmUrl: "http://103.113.60.165:8080/job/xxx/buildWithParameters" # Mapped from build
+  api: "" # No direct mapping
+  secret: "" # No direct mapping
+  packApp: "" # No direct mapping
+
+callback:
+  prodResign: "" # No direct mapping
+  preResign: "" # No direct mapping
+  testResign: "" # No direct mapping
+  skgProdResign: "" # No direct mapping
+  prodResource: "" # No direct mapping
+  preResource: "" # No direct mapping
+  testResource: "" # No direct mapping
+  skgProdResource: "" # No direct mapping
+
+# Note: Database, Redis, and other sensitive configurations are not included here.
+# The Go application is designed to load these securely from Apollo.

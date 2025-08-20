@@ -1,0 +1,59 @@
+apollo:
+  prefix: TEST2
+  app_id: build-signature
+  dynamic: true
+  cluster: test
+  address: http://206.238.118.2:8080/
+  secret:
+  back_up_path: ./internal/config/test-backup.json
+
+log:
+  level: info
+  type: file
+  file_path: ./logs/channel-resign-service.log
+  panic_path: ./logs/stderr_channel-resign-service.log
+
+kafka:
+  host: "0.0.0.0:9092"
+
+storage:
+  provider: "s3" # "s3" or "oss"
+  s3:
+    endpoint: "http://206.238.118.2:10181" # MinIO endpoint, use "" for AWS S3
+    region: "us-east-1"
+    bucket: "build-signature"
+    accessKey: "UTgJ6eHKk5lCxrkeUUJ6"
+    secretKey: "UOAVNDgrEIMJYre785lQtIgm2X7EW5hCcjJzbiHt"
+  oss:
+    endpoint: "oss-cn-hangzhou.aliyuncs.com"
+    bucket: ""
+    accessKeyID: ""
+    accessKeySecret: ""
+
+callback:
+  prodResign: "http://admin.houtu666.com/api/scm/callback/resignCallBack"
+  preResign: "http://admin.houtu001.com/api/scm/callback/resignCallBack"
+  testResign: "http://admin.houtu001.com/api/scm/callback/resignCallBack"
+  skgProdResign: "http://manager.houtuadmin.com/api/scm/callback/resignCallBack"
+  prodResource: "http://admin.houtu666.com/api/scm/callback/resourceResignCallBack"
+  preResource: "http://admin.houtu001.com/api/scm/callback/resourceResignCallBack"
+  testResource: "http://admin.houtu001.com/api/scm/callback/resourceResignCallBack"
+  skgProdResource: "http://manager.houtuadmin.com/api/scm/callback/resourceResignCallBack"
+
+application:
+  grpcPort: "9090"
+  paths:
+    signPath: "tmp/downpath"
+    apkToolPath: "thrid/apktool.jar"
+    buildToolPath: "thrid/android-9"
+    wyToolPath: "thrid/wangyi"
+    appPath: "tmp/apppath"
+    logPath: "logs"
+    channelApp: "channel"
+    projectPath: "."
+    zsignPath: "ioszsign/zsign"
+  envCmd: "sh"
+  firmUrl: "http://18.166.202.219:8080"
+  api: "/api/apk/protect/start,/api/apk/protect/status?id=,/api/apk/protect/download?id="
+  secret: "kDMvjyJz9CxlCBW3ipWhpjzEuM9muiG3"
+  packApp: "pack"

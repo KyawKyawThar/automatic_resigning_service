@@ -1,0 +1,29 @@
+# Simple local Dockerfile for when Docker registry is unavailable
+# This uses local Go installation instead of Docker Go image
+
+# Use a minimal base image
+FROM scratch
+
+# Copy the pre-built binary (build locally first)
+COPY buildSignature /app/build-signature
+COPY build-signature-dev /app/build-signature-dev
+COPY run-dev.sh /app/
+
+# Copy required files
+COPY internal/config/ /app/internal/config/
+COPY thrid/ /app/thrid/
+COPY scripts/ /app/scripts/
+COPY go.mod go.sum go.work go.work.sum /app/
+
+WORKDIR /app
+
+# Set environment variables
+ENV HTTP_PORT=8080
+ENV LOG_LEVEL=info
+ENV GIN_MODE=release
+
+# Expose ports
+EXPOSE 8080 9090
+
+# Default command
+CMD ["./build-signature"]

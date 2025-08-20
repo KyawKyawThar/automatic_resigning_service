@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  build-signature-service:
+    build: .
+    mem_limit: 8g
+    memswap_limit: 8g
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    environment:
+      - MODE=production
+      - GIN_MODE=release
+      - HTTP_PORT=8080
+      - GRPC_PORT=9090
+      - LOG_LEVEL=info
+    volumes:
+      - ./logs:/app/logs
+      - ./tmp:/app/tmp
+      - ./thrid:/app/thrid
+    restart: unless-stopped
+    container_name: build-signature-prod
+    networks:
+      - build-signature-network
+
+networks:
+  build-signature-network:
+    driver: bridge

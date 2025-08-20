@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  build-signature-dev:
+    build: .
+    mem_limit: 8g
+    memswap_limit: 8g
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    environment:
+      - MODE=dev
+      - GIN_MODE=debug
+      - HTTP_PORT=8080
+      - GRPC_PORT=9090
+      - LOG_LEVEL=debug
+    volumes:
+      - ./logs:/app/logs
+      - ./tmp:/app/tmp
+      - ./thrid:/app/thrid
+      # Mount source code for development (optional - for hot reload if needed)
+      - ./internal/config:/app/internal/config
+    restart: unless-stopped
+    container_name: build-signature-dev
+    networks:
+      - build-signature-network
+
+networks:
+  build-signature-network:
+    driver: bridge

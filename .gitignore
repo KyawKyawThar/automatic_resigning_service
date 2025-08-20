@@ -1,0 +1,8 @@
+.idea/
+logs/
+build-signature-dev
+tmp/dev
+internal/service/tmp
+.DS_Store
+tmp/
+internal/service/tmp/*
